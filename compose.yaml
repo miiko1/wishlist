@@ -11,6 +11,16 @@ services:
       # ORIGIN: https://wishlist.example.com
       ORIGIN: http://192.168.1.54:3280 # The URL your users will be connecting to
       TOKEN_TIME: 72 # hours until signup and password reset tokens expire
+    healthcheck:
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 volumes:
   wishlist_volume:
