@@ -9,7 +9,7 @@ services:
       - wishlist_volume:/usr/src/app/data        # This is where the sqlite database will be stored
     environment:
       # ORIGIN: https://wishlist.example.com
-      ORIGIN: http://192.168.1.54:3280 # The URL your users will be connecting to
+      ORIGIN: https://wishlist.miikonet.net/ # The URL your users will be connecting to
       TOKEN_TIME: 72 # hours until signup and password reset tokens expire
     healthcheck:
       interval: 30s
