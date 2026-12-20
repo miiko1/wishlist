@@ -117,6 +117,21 @@ docker compose stop
 docker compose down
 ```
 
+## Troubleshooting
+
+- **Signup / password-reset emails never arrive**: without SMTP configured, Wishlist doesn't send
+  email at all — copy the invitation/reset link from the admin interface instead, or set the SMTP
+  variables in `compose.yaml`.
+- **Links in emails point at the wrong host**: `ORIGIN` must be the exact public URL users open
+  (`https://wishlist.miikonet.net/`, trailing slash included) — tokens and callbacks are built from
+  it.
+- **Container shows `starting` forever**: the committed healthcheck block defines timing only (no
+  `test` command), so Docker never gets a probe to run. Add one if you want real health status,
+  e.g. `test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3280/ || exit 1"]`.
+- **Port 3280 already in use**: change the host side of the mapping and update the Caddy route.
+- **Uploads fail**: `/usr/src/app/uploads` lives inside `wishlist_volume` — check the volume has
+  space and that the container isn't running read-only.
+
 ## Upstream resources
 
 - [Wishlist repository and documentation](https://github.com/cmintey/wishlist)
